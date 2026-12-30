@@ -14,7 +14,7 @@ for(const [x,z] of [[-6,3],[7,5],[-14,7],[13,7],[-3,-1],[12,-18]]){block(1.5,1.5
 const enemies=[];
 function enemy(x,z){
  const g=new THREE.Group();g.position.set(x,0,z);
- const uniform=material(0x303a35,.96),uniformLight=material(0x465149,.94),armor=material(0x202a29,.72),armorEdge=material(0x53605a,.65),rubber=material(0x151b1b,.9),skin=material(0x806b59,.95),cloth=material(0x202825,1),glass=new THREE.MeshStandardMaterial({color:0x172b30,metalness:.55,roughness:.22}),metalDark=material(0x171d1e,.48),limbs=[];
+ const uniform=material(0x303a35,.96),uniformLight=material(0x465149,.94),armor=material(0x202a29,.72),armorEdge=material(0x53605a,.65),rubber=material(0x151b1b,.9),skin=material(0x806b59,.95),cloth=material(0x202825,1),glass=new THREE.MeshStandardMaterial({color:0x172b30,metalness:.55,roughness:.22}),metalDark=material(0x171d1e,.48),limbs=[],arms=[],legs=[];
  function box(parent,w,h,d,x,y,z,m,bevel=0){const geo=bevel?new THREE.BoxGeometry(w,h,d,1,1,1):new THREE.BoxGeometry(w,h,d);const o=new THREE.Mesh(geo,m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
  function cyl(parent,rt,rb,h,x,y,z,m,seg=10){const o=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg),m);o.position.set(x,y,z);o.castShadow=true;parent.add(o);return o}
  function sphere(parent,rx,ry,rz,x,y,z,m){const o=new THREE.Mesh(new THREE.SphereGeometry(1,14,10),m);o.scale.set(rx,ry,rz);o.position.set(x,y,z);o.castShadow=true;parent.add(o);return o}
