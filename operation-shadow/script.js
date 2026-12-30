@@ -68,7 +68,8 @@ function enemy(x,z){
   box(shin,.2,.12,.3,0,-.43,.075,rubber);box(shin,.19,.08,.32,0,-.49,.08,metalDark);
   legs.push(leg);
  }
- limbs.push(legs[0],legs[1],arms[0],arms[1]);\n // Compact rifle held across chest
+ limbs.push(legs[0],legs[1],arms[0],arms[1]);
+ // Compact rifle held across chest
  const rifle=new THREE.Group();rifle.position.set(.32,1.12,.28);rifle.rotation.x=-.08;g.add(rifle);
  box(rifle,.12,.13,.62,0,0,.12,metalDark);box(rifle,.14,.17,.25,0,.015,.04,armor);
  box(rifle,.09,.24,.13,0,-.16,.09,rubber); // magazine
