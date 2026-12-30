@@ -54,7 +54,7 @@ function enemy(x,z){
   const fore=new THREE.Group();fore.position.set(0,-.43,.02);shoulder.add(fore);
   const forearm=new THREE.Mesh(new THREE.CapsuleGeometry(.075,.28,4,8),uniformLight);forearm.position.set(0,-.19,.045);forearm.rotation.x=-.12;forearm.castShadow=true;fore.add(forearm);
   box(fore,.18,.1,.18,0,-.33,.07,armor);sphere(fore,.085,.09,.09,0,-.4,.09,rubber);
-  limbs.push(shoulder);
+  arms.push(shoulder);
  }
  // waist belt, utility pouches and articulated legs
  box(g,.55,.16,.34,0,.79,0,armor);box(g,.12,.12,.04,0,.79,.19,armorEdge);
@@ -66,9 +66,9 @@ function enemy(x,z){
   const shin=new THREE.Group();shin.position.set(0,-.43,0);leg.add(shin);
   const lower=new THREE.Mesh(new THREE.CapsuleGeometry(.09,.35,4,8),uniformLight);lower.position.y=-.2;lower.castShadow=true;shin.add(lower);
   box(shin,.2,.12,.3,0,-.43,.075,rubber);box(shin,.19,.08,.32,0,-.49,.08,metalDark);
-  limbs.push(leg,shin);
+  legs.push(leg);
  }
- // Compact rifle held across chest
+ limbs.push(legs[0],legs[1],arms[0],arms[1]);\n // Compact rifle held across chest
  const rifle=new THREE.Group();rifle.position.set(.32,1.12,.28);rifle.rotation.x=-.08;g.add(rifle);
  box(rifle,.12,.13,.62,0,0,.12,metalDark);box(rifle,.14,.17,.25,0,.015,.04,armor);
  box(rifle,.09,.24,.13,0,-.16,.09,rubber); // magazine
